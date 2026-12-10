@@ -1,127 +1,212 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday! • December 11</title>
+  <meta name="theme-color" content="#16091f" />
+  <title>Happy Birthday, Hilina! • December 11</title>
   <link rel="stylesheet" href="css.css" />
 </head>
 <body>
-  <!-- Confetti Canvas -->
-  <canvas id="confetti-canvas"></canvas>
+  <div class="scroll-progress" id="scroll-progress"></div>
 
-  <!-- Floating Flowers & Petals Background -->
-  <div class="flowers-container" id="flowers"></div>
-
-  <!-- Hero Section -->
-  <header class="hero">
-    <div class="date-badge">🌸 DECEMBER 11 🌸</div>
-    <h1 class="title">Happy Birthday!</h1>
-    <p class="subtitle">
-      Wishing you a day blooming with happiness, love, and unforgettable memories.
-    </p>
-
-    <div class="hero-buttons">
-      <button id="celebrate-btn" class="btn primary-btn">💐 Shower Flowers & Confetti</button>
-      <a href="#gift-section" class="btn secondary-btn">🎁 Open Your Gift</a>
-      <a href="#gallery" class="btn secondary-btn">📸 Memories</a>
-    </div>
-  </header>
-
-  <!-- Interactive Birthday Gift Box Section -->
-  <section id="gift-section" class="gift-section">
-    <h2>A Special Present For You 🎁</h2>
-    <p class="hint" id="gift-hint">Tap the gift box to unwrap your surprise!</p>
-
-    <div class="gift-container" id="gift-box" onclick="openGift()">
-      <div class="gift-lid">
-        <div class="bow-left"></div>
-        <div class="bow-right"></div>
-        <div class="lid-ribbon"></div>
+  <!-- Private welcome screen -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-orbit"><span>✦</span><span>✧</span><span>✦</span></div>
+      <img src="photo_2026-12-10_16-45-08.jpg" alt="A special surprise" class="lock-photo" />
+      <div class="lock-badge">🔒 A LITTLE SECRET</div>
+      <h2>For Hilina Only 🌸</h2>
+      <p class="lock-subtitle">A little world made just for you. Enter the secret password to begin.</p>
+      <div class="lock-input-group">
+        <input type="password" id="password-input" placeholder="Enter the secret password..." autocomplete="off" />
+        <button id="unlock-btn" class="btn primary-btn" onclick="checkPassword()">✨ Open Your Surprise</button>
       </div>
-      <div class="gift-box-body">
-        <div class="box-ribbon"></div>
+      <p id="lock-error" class="lock-error" aria-live="polite"></p>
+      <p class="tiny-note">Made with care, just for your special day ♡</p>
+    </div>
+  </div>
+
+  <!-- Cinematic countdown -->
+  <div id="intro-overlay" class="intro-overlay hidden">
+    <div class="intro-aurora"></div>
+    <div class="count-stars" id="count-stars"></div>
+    <div class="count-moon">☾</div>
+    <p class="intro-kicker">A little moment just for you</p>
+    <div class="intro-number-wrap">
+      <div id="intro-number" class="intro-number">5</div>
+    </div>
+    <div class="countdown-dots" id="countdown-dots">
+      <i class="active"></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div id="intro-greeting" class="intro-greeting">Happy Birthday, Hilina! 🌸</div>
+    <p class="intro-subline" id="intro-subline">The sweetest day deserves the sweetest surprise.</p>
+    <div class="count-bottom">✦ DECEMBER 11 ✦</div>
+  </div>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="flowers-container" id="flowers" aria-hidden="true"></div>
+  <div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
+
+  <main id="main-content" class="main-content">
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <div class="date-badge"><span>✧</span> DECEMBER 11 <span>✧</span></div>
+      <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+      <h1 class="title">Happy Birthday<br><span>Hilina!</span></h1>
+      <p class="subtitle">May your day bloom with beautiful moments, genuine laughter, warm surprises, and memories you'll keep forever.</p>
+      <div class="hero-divider"><span>❀</span></div>
+      <div class="hero-buttons">
+        <button id="music-btn" class="btn primary-btn" onclick="playBirthdayMelody()">🎵 Play Birthday Melody</button>
+        <button id="celebrate-btn" class="btn secondary-btn">💐 Shower Petals</button>
+        <a href="#gift-section" class="btn secondary-btn">🎁 Open Gift</a>
+        <a href="#gallery" class="btn secondary-btn">📸 Memories</a>
       </div>
-    </div>
+      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+    </header>
 
-    <!-- Hidden Surprise Revealed When Gift Opens -->
-    <div class="gift-surprise" id="gift-surprise">
-      <div class="bouquet-display">💐🌹🌷🌸🌺</div>
-      <h3>A Bouquet of Wishes For You!</h3>
-      <p>
-        May your December 11 be as bright, lovely, and wonderful as you are. 
-        Here's to a year overflowing with blessings, smiles, and dreams coming true!
-      </p>
-    </div>
-  </section>
+    <section class="welcome-strip section-shell">
+      <span class="strip-icon">🌷</span>
+      <p>One day. A thousand reasons to celebrate. <strong>And this little page is one of them.</strong></p>
+      <span class="strip-icon">🌷</span>
+    </section>
 
-  <!-- Interactive Birthday Cake Section -->
-  <section class="cake-section">
-    <h2>Make a Wish & Blow the Candles!</h2>
-    <p class="hint" id="cake-hint">Click the flames to blow them out ✨</p>
-    
-    <div class="cake">
-      <div class="candles">
-        <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
-        <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
-        <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
+    <section id="gift-section" class="gift-section section-shell">
+      <p class="section-kicker">A PRESENT FOR YOU</p>
+      <h2>A Special Present <span>🎁</span></h2>
+      <p class="hint" id="gift-hint">Tap the gift box and see what's waiting inside.</p>
+      <div class="gift-container" id="gift-box" onclick="openGift()" role="button" tabindex="0" aria-label="Open birthday gift">
+        <div class="gift-lid">
+          <div class="bow-left"></div>
+          <div class="bow-right"></div>
+          <div class="lid-ribbon"></div>
+        </div>
+        <div class="gift-box-body">
+          <div class="box-ribbon"></div>
+          <span class="gift-heart">♡</span>
+        </div>
       </div>
-      <div class="icing"></div>
-      <div class="layer layer-top"></div>
-      <div class="layer layer-bottom"></div>
-      <div class="plate"></div>
-    </div>
-  </section>
-
-  <!-- Photo Memory Wall Section -->
-  <section id="gallery" class="gallery-section">
-    <div class="gallery-header">
-      <h2>Favorite Memories 📸</h2>
-      <p>Every picture tells a story. Add more moments below!</p>
-      
-      <!-- Upload Button to Add Photos Directly on the Page -->
-      <label for="photo-upload" class="btn primary-btn upload-label">
-        ➕ Add Photos from Device
-      </label>
-      <input type="file" id="photo-upload" accept="image/*" multiple hidden />
-    </div>
-
-    <div class="photo-grid" id="photo-grid">
-      <!-- Replace the 'src' below with your own image filenames (e.g., "photo1.jpg") -->
-      <div class="polaroid" onclick="openLightbox(this)">
-        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Birthday Celebration" />
-        <p class="caption">Cheers to another amazing year! 🌸</p>
+      <div class="gift-surprise" id="gift-surprise">
+        <div class="bouquet-display">💐🌹🌷🌸🌺</div>
+        <h3>A Bouquet of Wishes For Hilina!</h3>
+        <p>May your December 11 be as bright, lovely, and wonderful as you are. Here's to a year overflowing with blessings, smiles, new adventures, and dreams coming true!</p>
+        <div class="gift-ribbon-text">A little gift, with lots of good wishes ♡</div>
       </div>
+    </section>
 
-      <div class="polaroid" onclick="openLightbox(this)">
-        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&q=80" alt="Good Times" />
-        <p class="caption">Best moments together ✨</p>
+    <section class="wishes-section section-shell">
+      <p class="section-kicker">A FEW WORDS FOR YOU</p>
+      <h2>Little Things Worth Celebrating <span>✨</span></h2>
+      <p class="hint">Open a little note whenever you need a smile.</p>
+      <div class="wish-jar-card">
+        <div class="wish-icon" id="wish-icon">🌸</div>
+        <p class="wish-text" id="wish-text">"Your smile has a way of making every ordinary moment feel brighter."</p>
+        <div class="wish-counter" id="wish-counter">NOTE 1 OF 8</div>
+        <button class="btn primary-btn" onclick="nextWish()">💌 Open Another Note</button>
       </div>
+    </section>
 
-      <div class="polaroid" onclick="openLightbox(this)">
-        <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=600&q=80" alt="Birthday Cake" />
-        <p class="caption">December 11 Vibes 🎂</p>
+    <section class="cake-section section-shell">
+      <p class="section-kicker">MAKE A WISH</p>
+      <h2>Make a Wish & Blow the Candles! <span>🎂</span></h2>
+      <p class="hint" id="cake-hint">Tap each little flame to make your birthday wish.</p>
+      <div class="cake">
+        <div class="candles">
+          <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
+          <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
+          <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
+        </div>
+        <div class="icing"></div>
+        <div class="layer layer-top"></div>
+        <div class="layer layer-bottom"></div>
+        <div class="plate"></div>
       </div>
-    </div>
-  </section>
+      <button id="relight-btn" class="btn secondary-btn relight-btn" onclick="relightCandles()">🕯️ Light Them Again</button>
+    </section>
 
-  <!-- Personal Birthday Note -->
-  <section class="message-section">
-    <div class="card">
-      <div class="card-flowers">🌹 🌸 🌺</div>
-      <h2>A Special Note For You 💌</h2>
-      <p>
-        On this special day—December 11—I hope you feel surrounded by warmth, beauty, and joy. 
-        May this new chapter bring you endless happiness, good health, and every dream you've been working toward.
-      </p>
-      <span class="signature">— With love & warmest wishes 💐</span>
-    </div>
-  </section>
+    <section class="birthday-promises section-shell">
+      <p class="section-kicker">A NEW CHAPTER</p>
+      <h2>May This Year Bring You… <span>🦋</span></h2>
+      <div class="promise-grid">
+        <article class="promise-card">
+          <span>🌈</span><h3>Bright Days</h3>
+          <p>More reasons to laugh and moments that make your heart feel light.</p>
+        </article>
+        <article class="promise-card">
+          <span>🌱</span><h3>New Beginnings</h3>
+          <p>Fresh opportunities, exciting discoveries, and courage for every step.</p>
+        </article>
+        <article class="promise-card">
+          <span>💫</span><h3>Beautiful Dreams</h3>
+          <p>May the things you hope for find their way into your life.</p>
+        </article>
+        <article class="promise-card">
+          <span>🕊️</span><h3>Peace & Joy</h3>
+          <p>Gentle days, good health, kind people, and memories worth keeping.</p>
+        </article>
+      </div>
+    </section>
 
-  <!-- Fullscreen Photo Viewer (Lightbox) -->
+    <section id="gallery" class="gallery-section section-shell">
+      <div class="gallery-header">
+        <p class="section-kicker">LITTLE MOMENTS, BIG MEMORIES</p>
+        <h2>Favorite Memories <span>📸</span></h2>
+        <p>Every picture holds a moment worth remembering.</p>
+      </div>
+      <div class="photo-grid" id="photo-grid">
+        <div class="polaroid" onclick="openLightbox(this)">
+          <img src="photo_2026-12-10_16-45-06.jpg" alt="Birthday memory one" />
+          <p class="caption">Cheers to another amazing year, Hilina! 🌸</p>
+        </div>
+        <div class="polaroid" onclick="openLightbox(this)">
+          <img src="photo_2026-12-10_16-45-10.jpg" alt="Birthday memory two" />
+          <p class="caption">Best moments together ✨</p>
+        </div>
+        <div class="polaroid" onclick="openLightbox(this)">
+          <img src="photo_2026-12-10_16-45-20.jpg" alt="Birthday memory three" />
+          <p class="caption">December 11 vibes 🎂</p>
+        </div>
+      </div>
+      <p class="gallery-tip">Tip: tap any photo to see it up close.</p>
+    </section>
+
+    <section class="message-section section-shell">
+      <p class="section-kicker">SEALED WITH GOOD WISHES</p>
+      <div class="envelope-wrapper" id="envelope-wrapper" onclick="openLetter()">
+        <div class="sealed-cover" id="sealed-cover">
+          <div class="wax-seal">❤️</div>
+          <h3>A Sealed Letter For Hilina</h3>
+          <p>Tap to open this little letter 💌</p>
+          <span class="envelope-hint">OPEN ME ✧</span>
+        </div>
+        <div class="card letter-content" id="letter-content">
+          <div class="card-flowers">🌹 🌸 🌺</div>
+          <h2>Happy Birthday, Hilina 💌</h2>
+          <p>On this special day—December 11—I hope you feel surrounded by warmth, beauty, and genuine joy. Thank you for being such a wonderful part of the world around you. May this new chapter bring you happiness, peace, good health, exciting opportunities, and every dream you've been working toward.</p>
+          <span class="signature">— Always cheering for you, with love 💐</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-wish section-shell">
+      <div class="final-stars">✦　✧　✦</div>
+      <p class="section-kicker">ONE LAST THING…</p>
+      <h2>Keep shining, Hilina. <span>🌟</span></h2>
+      <p>May the next 365 days be filled with stories that make you smile. You deserve a beautiful year ahead.</p>
+      <button class="btn primary-btn" onclick="launchConfetti(); createPetalShower(55)">🎉 Celebrate Again</button>
+      <div class="final-signoff">Made especially for you <span>♡</span></div>
+    </section>
+
+    <footer class="site-footer">DECEMBER 11 <span>✧</span> A DAY TO CELEBRATE HILINA <span>✧</span></footer>
+  </main>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
   <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <span class="close-btn">&times;</span>
-    <img id="lightbox-img" src="" alt="Full View" />
+    <button class="close-btn" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" src="" alt="Full-size memory" />
     <p id="lightbox-caption"></p>
   </div>
 
