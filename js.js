@@ -1,47 +1,36 @@
-// 1. December 11 Status / Countdown
-function updateDecember11Status() {
-  const now = new Date();
-  const currentYear = now.getFullYear();
-  const month = now.getMonth(); // 0-indexed (11 = December)
-  const day = now.getDate();
-  const box = document.getElementById('countdown-box');
+// 1. Floating Flowers & Petals Generator
+function createFlowers() {
+  const container = document.getElementById('flowers');
+  const flowerIcons = ['🌸', '🌹', '🌷', '🌺', '💐', '🌼'];
 
-  if (month === 11 && day === 11) {
-    box.textContent = "🎂 IT'S DECEMBER 11! HAPPY BIRTHDAY TODAY! 🎂";
-  } else {
-    let targetYear = currentYear;
-    if (month === 11 && day > 11) {
-      targetYear += 1;
-    }
-    const targetDate = new Date(targetYear, 11, 11, 0, 0, 0);
-    const diff = targetDate - now;
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-
-    box.textContent = `⏳ Counting down to Dec 11: ${days}d ${hours}h ${minutes}m`;
+  for (let i = 0; i < 22; i++) {
+    const flower = document.createElement('div');
+    flower.className = 'floating-flower';
+    flower.textContent = flowerIcons[Math.floor(Math.random() * flowerIcons.length)];
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.fontSize = (Math.random() * 1.1 + 1.2) + 'rem';
+    flower.style.animationDuration = (Math.random() * 7 + 8) + 's';
+    flower.style.animationDelay = (Math.random() * 6) + 's';
+    container.appendChild(flower);
   }
 }
-updateDecember11Status();
-setInterval(updateDecember11Status, 60000);
+createFlowers();
 
-// 2. Floating Balloons Generator
-function createBalloons() {
-  const container = document.getElementById('balloons');
-  const colors = ['#ff4b7d', '#ffd166', '#06d6a0', '#4cc9f0', '#b5179e'];
+// 2. Interactive Gift Box Unwrap
+let giftOpened = false;
+function openGift() {
+  if (giftOpened) return;
+  giftOpened = true;
 
-  for (let i = 0; i < 15; i++) {
-    const balloon = document.createElement('div');
-    balloon.className = 'balloon';
-    balloon.style.left = Math.random() * 100 + 'vw';
-    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    balloon.style.animationDuration = (Math.random() * 6 + 7) + 's';
-    balloon.style.animationDelay = (Math.random() * 5) + 's';
-    container.appendChild(balloon);
-  }
+  const giftBox = document.getElementById('gift-box');
+  const giftHint = document.getElementById('gift-hint');
+  const giftSurprise = document.getElementById('gift-surprise');
+
+  giftBox.classList.add('opened');
+  giftHint.textContent = "🎉 Surprise! Happy Birthday! 🎉";
+  giftSurprise.classList.add('show');
+  launchConfetti();
 }
-createBalloons();
 
 // 3. Blow Out Candles Interaction
 let blownCount = 0;
@@ -51,7 +40,7 @@ function blowCandle(flameElement) {
     blownCount++;
 
     if (blownCount === 3) {
-      document.getElementById('cake-hint').textContent = "🎉 Wish granted! Happy December 11! 🎉";
+      document.getElementById('cake-hint').textContent = "🌸 Wish granted! Happy December 11! 🌸";
       launchConfetti();
     }
   }
@@ -79,7 +68,7 @@ photoUpload.addEventListener('change', function (event) {
 
       const caption = document.createElement('p');
       caption.className = 'caption';
-      caption.textContent = 'December 11 Memory ❤️';
+      caption.textContent = 'December 11 Memory 🌸';
 
       card.appendChild(img);
       card.appendChild(caption);
@@ -103,7 +92,7 @@ function closeLightbox() {
   document.getElementById('lightbox').classList.remove('active');
 }
 
-// 6. Confetti Animation
+// 6. Confetti & Petal Burst Animation
 const canvas = document.getElementById('confetti-canvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -116,12 +105,12 @@ window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
 function launchConfetti() {
-  const colors = ['#ff4b7d', '#ffd166', '#06d6a0', '#4cc9f0', '#ffffff'];
-  for (let i = 0; i < 120; i++) {
+  const colors = ['#ff4d8d', '#ff85a1', '#ffd166', '#ffccd5', '#ffffff'];
+  for (let i = 0; i < 130; i++) {
     particles.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height - canvas.height,
-      size: Math.random() * 8 + 4,
+      size: Math.random() * 8 + 5,
       color: colors[Math.floor(Math.random() * colors.length)],
       speedY: Math.random() * 3 + 2,
       speedX: Math.random() * 2 - 1,
@@ -142,7 +131,9 @@ function animateConfetti() {
     ctx.translate(p.x, p.y);
     ctx.rotate((p.angle * Math.PI) / 180);
     ctx.fillStyle = p.color;
-    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.size / 2, p.size, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
 
     if (p.y > canvas.height) {

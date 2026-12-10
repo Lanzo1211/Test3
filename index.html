@@ -4,28 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday! • December 11</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css.css" />
 </head>
 <body>
   <!-- Confetti Canvas -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Floating Balloons Background -->
-  <div class="balloons-container" id="balloons"></div>
+  <!-- Floating Flowers & Petals Background -->
+  <div class="flowers-container" id="flowers"></div>
 
   <!-- Hero Section -->
   <header class="hero">
-    <div class="date-badge">✨ DECEMBER 11 ✨</div>
+    <div class="date-badge">🌸 DECEMBER 11 🌸</div>
     <h1 class="title">Happy Birthday!</h1>
-    <p class="subtitle">Wishing you a day filled with love, laughter, and unforgettable memories.</p>
-    
-    <div id="countdown-box" class="countdown-box"></div>
+    <p class="subtitle">
+      Wishing you a day blooming with happiness, love, and unforgettable memories.
+    </p>
 
     <div class="hero-buttons">
-      <button id="celebrate-btn" class="btn primary-btn">🎉 Pop Confetti</button>
-      <a href="#gallery" class="btn secondary-btn">📸 View Memories</a>
+      <button id="celebrate-btn" class="btn primary-btn">💐 Shower Flowers & Confetti</button>
+      <a href="#gift-section" class="btn secondary-btn">🎁 Open Your Gift</a>
+      <a href="#gallery" class="btn secondary-btn">📸 Memories</a>
     </div>
   </header>
+
+  <!-- Interactive Birthday Gift Box Section -->
+  <section id="gift-section" class="gift-section">
+    <h2>A Special Present For You 🎁</h2>
+    <p class="hint" id="gift-hint">Tap the gift box to unwrap your surprise!</p>
+
+    <div class="gift-container" id="gift-box" onclick="openGift()">
+      <div class="gift-lid">
+        <div class="bow-left"></div>
+        <div class="bow-right"></div>
+        <div class="lid-ribbon"></div>
+      </div>
+      <div class="gift-box-body">
+        <div class="box-ribbon"></div>
+      </div>
+    </div>
+
+    <!-- Hidden Surprise Revealed When Gift Opens -->
+    <div class="gift-surprise" id="gift-surprise">
+      <div class="bouquet-display">💐🌹🌷🌸🌺</div>
+      <h3>A Bouquet of Wishes For You!</h3>
+      <p>
+        May your December 11 be as bright, lovely, and wonderful as you are. 
+        Here's to a year overflowing with blessings, smiles, and dreams coming true!
+      </p>
+    </div>
+  </section>
 
   <!-- Interactive Birthday Cake Section -->
   <section class="cake-section">
@@ -48,7 +76,7 @@
   <!-- Photo Memory Wall Section -->
   <section id="gallery" class="gallery-section">
     <div class="gallery-header">
-      <h2>Favorite Memories</h2>
+      <h2>Favorite Memories 📸</h2>
       <p>Every picture tells a story. Add more moments below!</p>
       
       <!-- Upload Button to Add Photos Directly on the Page -->
@@ -62,7 +90,7 @@
       <!-- Replace the 'src' below with your own image filenames (e.g., "photo1.jpg") -->
       <div class="polaroid" onclick="openLightbox(this)">
         <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Birthday Celebration" />
-        <p class="caption">Cheers to another amazing year! 🥂</p>
+        <p class="caption">Cheers to another amazing year! 🌸</p>
       </div>
 
       <div class="polaroid" onclick="openLightbox(this)">
@@ -80,12 +108,13 @@
   <!-- Personal Birthday Note -->
   <section class="message-section">
     <div class="card">
+      <div class="card-flowers">🌹 🌸 🌺</div>
       <h2>A Special Note For You 💌</h2>
       <p>
-        On this special day—December 11—I hope you know how truly appreciated and celebrated you are. 
+        On this special day—December 11—I hope you feel surrounded by warmth, beauty, and joy. 
         May this new chapter bring you endless happiness, good health, and every dream you've been working toward.
       </p>
-      <span class="signature">— With love & best wishes</span>
+      <span class="signature">— With love & warmest wishes 💐</span>
     </div>
   </section>
 
@@ -96,6 +125,6 @@
     <p id="lightbox-caption"></p>
   </div>
 
-  <script src="script.js"></script>
+  <script src="js.js"></script>
 </body>
 </html>
