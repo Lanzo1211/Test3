@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! • December 11</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Balloons Background -->
+  <div class="balloons-container" id="balloons"></div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="date-badge">✨ DECEMBER 11 ✨</div>
+    <h1 class="title">Happy Birthday!</h1>
+    <p class="subtitle">Wishing you a day filled with love, laughter, and unforgettable memories.</p>
+    
+    <div id="countdown-box" class="countdown-box"></div>
+
+    <div class="hero-buttons">
+      <button id="celebrate-btn" class="btn primary-btn">🎉 Pop Confetti</button>
+      <a href="#gallery" class="btn secondary-btn">📸 View Memories</a>
+    </div>
+  </header>
+
+  <!-- Interactive Birthday Cake Section -->
+  <section class="cake-section">
+    <h2>Make a Wish & Blow the Candles!</h2>
+    <p class="hint" id="cake-hint">Click the flames to blow them out ✨</p>
+    
+    <div class="cake">
+      <div class="candles">
+        <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
+        <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
+        <div class="candle"><div class="flame" onclick="blowCandle(this)"></div></div>
+      </div>
+      <div class="icing"></div>
+      <div class="layer layer-top"></div>
+      <div class="layer layer-bottom"></div>
+      <div class="plate"></div>
+    </div>
+  </section>
+
+  <!-- Photo Memory Wall Section -->
+  <section id="gallery" class="gallery-section">
+    <div class="gallery-header">
+      <h2>Favorite Memories</h2>
+      <p>Every picture tells a story. Add more moments below!</p>
+      
+      <!-- Upload Button to Add Photos Directly on the Page -->
+      <label for="photo-upload" class="btn primary-btn upload-label">
+        ➕ Add Photos from Device
+      </label>
+      <input type="file" id="photo-upload" accept="image/*" multiple hidden />
+    </div>
+
+    <div class="photo-grid" id="photo-grid">
+      <!-- Replace the 'src' below with your own image filenames (e.g., "photo1.jpg") -->
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Birthday Celebration" />
+        <p class="caption">Cheers to another amazing year! 🥂</p>
+      </div>
+
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&q=80" alt="Good Times" />
+        <p class="caption">Best moments together ✨</p>
+      </div>
+
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=600&q=80" alt="Birthday Cake" />
+        <p class="caption">December 11 Vibes 🎂</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Birthday Note -->
+  <section class="message-section">
+    <div class="card">
+      <h2>A Special Note For You 💌</h2>
+      <p>
+        On this special day—December 11—I hope you know how truly appreciated and celebrated you are. 
+        May this new chapter bring you endless happiness, good health, and every dream you've been working toward.
+      </p>
+      <span class="signature">— With love & best wishes</span>
+    </div>
+  </section>
+
+  <!-- Fullscreen Photo Viewer (Lightbox) -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <img id="lightbox-img" src="" alt="Full View" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

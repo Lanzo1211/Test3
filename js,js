@@ -1,0 +1,160 @@
+// 1. December 11 Status / Countdown
+function updateDecember11Status() {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const month = now.getMonth(); // 0-indexed (11 = December)
+  const day = now.getDate();
+  const box = document.getElementById('countdown-box');
+
+  if (month === 11 && day === 11) {
+    box.textContent = "🎂 IT'S DECEMBER 11! HAPPY BIRTHDAY TODAY! 🎂";
+  } else {
+    let targetYear = currentYear;
+    if (month === 11 && day > 11) {
+      targetYear += 1;
+    }
+    const targetDate = new Date(targetYear, 11, 11, 0, 0, 0);
+    const diff = targetDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+    box.textContent = `⏳ Counting down to Dec 11: ${days}d ${hours}h ${minutes}m`;
+  }
+}
+updateDecember11Status();
+setInterval(updateDecember11Status, 60000);
+
+// 2. Floating Balloons Generator
+function createBalloons() {
+  const container = document.getElementById('balloons');
+  const colors = ['#ff4b7d', '#ffd166', '#06d6a0', '#4cc9f0', '#b5179e'];
+
+  for (let i = 0; i < 15; i++) {
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.left = Math.random() * 100 + 'vw';
+    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.animationDuration = (Math.random() * 6 + 7) + 's';
+    balloon.style.animationDelay = (Math.random() * 5) + 's';
+    container.appendChild(balloon);
+  }
+}
+createBalloons();
+
+// 3. Blow Out Candles Interaction
+let blownCount = 0;
+function blowCandle(flameElement) {
+  if (!flameElement.classList.contains('out')) {
+    flameElement.classList.add('out');
+    blownCount++;
+
+    if (blownCount === 3) {
+      document.getElementById('cake-hint').textContent = "🎉 Wish granted! Happy December 11! 🎉";
+      launchConfetti();
+    }
+  }
+}
+
+// 4. Add Photos Directly from Device
+const photoUpload = document.getElementById('photo-upload');
+const photoGrid = document.getElementById('photo-grid');
+
+photoUpload.addEventListener('change', function (event) {
+  const files = event.target.files;
+
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const card = document.createElement('div');
+      card.className = 'polaroid';
+      card.setAttribute('onclick', 'openLightbox(this)');
+
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.alt = 'Birthday Memory';
+
+      const caption = document.createElement('p');
+      caption.className = 'caption';
+      caption.textContent = 'December 11 Memory ❤️';
+
+      card.appendChild(img);
+      card.appendChild(caption);
+      photoGrid.prepend(card);
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// 5. Lightbox Fullscreen Photo Viewer
+function openLightbox(polaroidElement) {
+  const imgSrc = polaroidElement.querySelector('img').src;
+  const captionText = polaroidElement.querySelector('.caption').textContent;
+
+  document.getElementById('lightbox-img').src = imgSrc;
+  document.getElementById('lightbox-caption').textContent = captionText;
+  document.getElementById('lightbox').classList.add('active');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+// 6. Confetti Animation
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function launchConfetti() {
+  const colors = ['#ff4b7d', '#ffd166', '#06d6a0', '#4cc9f0', '#ffffff'];
+  for (let i = 0; i < 120; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speedY: Math.random() * 3 + 2,
+      speedX: Math.random() * 2 - 1,
+      angle: Math.random() * 360
+    });
+  }
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, index) => {
+    p.y += p.speedY;
+    p.x += p.speedX;
+    p.angle += 4;
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate((p.angle * Math.PI) / 180);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+    ctx.restore();
+
+    if (p.y > canvas.height) {
+      particles.splice(index, 1);
+    }
+  });
+
+  requestAnimationFrame(animateConfetti);
+}
+
+document.getElementById('celebrate-btn').addEventListener('click', launchConfetti);
+
+// Trigger initial celebration on load
+animateConfetti();
+launchConfetti();
