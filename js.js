@@ -1,4 +1,3 @@
-// Change this password whenever you like.
 const SECRET_PASSWORD = '1211';
 
 function checkPassword() {
@@ -94,7 +93,6 @@ function startIntroSequence() {
   }, greetingTime + 2600));
 }
 
-// Birthday melody, created locally with the Web Audio API.
 let isPlayingMelody = false;
 let activeAudioContext = null;
 
@@ -168,7 +166,7 @@ async function playBirthdayMelody() {
   }
 }
 
-// Birthday notes
+
 const hilinaWishes = [
   {icon:'🌸',text:'"Your smile has a way of making every ordinary moment feel brighter."'},
   {icon:'✨',text:'"You bring warmth, kindness, and grace wherever you go."'},
@@ -296,7 +294,7 @@ function animateBackground() {
 initBackground();
 animateBackground();
 
-// Floating flowers and a reusable petal shower
+
 function createFlowers() {
   const container = document.getElementById('flowers');
   const icons = ['🌸', '🌹', '🌷', '🌺', '💐', '🌼', '✿'];
