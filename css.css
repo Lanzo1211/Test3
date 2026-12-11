@@ -167,7 +167,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(max-width:520px){.lock-card{padding:2rem 1.3rem}.hero{padding-top:5rem}.hero-buttons{width:100%;max-width:360px}.hero-buttons .btn{width:100%}.subtitle{font-size:.98rem}.welcome-strip{padding:1.2rem .8rem;gap:.5rem}.welcome-strip p{font-size:.86rem}.promise-grid{grid-template-columns:1fr 1fr;gap:.7rem}.promise-card{padding:1.2rem .8rem}.promise-card p{font-size:.8rem}.wish-jar-card{padding:2rem 1.2rem}.wish-text{font-size:1.15rem}.card{padding:2rem 1.3rem}.photo-grid{grid-template-columns:1fr;max-width:360px;margin:auto}.polaroid img{height:280px}.count-moon{top:8%;right:9%;font-size:3rem}.intro-kicker{font-size:.62rem;letter-spacing:2px}.count-bottom{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* ===== MIDNIGHT EDITION: darker, richer birthday atmosphere ===== */
 :root{
   --bg-deep:#03030a;
   --bg-wine:#100817;
